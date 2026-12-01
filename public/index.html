@@ -4,171 +4,225 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maseno University Student Portal</title>
+  <title>MSU Student Portal</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <!-- TOP HEADER -->
-  <header class="top-header">
-    <button id="menuToggle" class="menu-toggle">☰</button>
-    <div class="portal-title">MSU <span>Portal</span></div>
-    <div class="header-right">🎓</div>
+<!-- LOGIN -->
+<section id="authSection" class="auth-section">
+  <div class="login-card">
+    <h1>MSU Portal</h1>
+    <p>Maseno University Student Portal</p>
+    <h2>Student Login</h2>
+
+    <form id="loginForm">
+      <label>Email Address</label>
+      <input id="loginEmail" type="email" required placeholder="Enter email">
+
+      <label>Password</label>
+      <input id="loginPassword" type="password" required placeholder="Enter password">
+
+      <button type="submit">Login</button>
+    </form>
+
+    <form id="registerForm" class="hidden">
+      <label>Full Name</label>
+      <input id="name" required placeholder="Full name">
+
+      <label>Email Address</label>
+      <input id="regEmail" type="email" required placeholder="Email">
+
+      <label>Password</label>
+      <input id="regPassword" type="password" minlength="8" required placeholder="Password">
+
+      <button type="submit">Create Account</button>
+    </form>
+
+    <p id="message"></p>
+    <p id="switchText"></p>
+  </div>
+</section>
+
+<!-- STUDENT PORTAL -->
+<section id="portal" class="hidden">
+
+  <header class="topbar">
+    <button id="menuToggle" class="hamburger">☰</button>
+    <div class="portal-name"><strong>MSU</strong> Portal</div>
+    <div class="top-icons">🎓　⚙</div>
   </header>
 
-  <!-- LOGIN SECTION -->
-  <main id="authSection" class="auth-container">
-    <div class="login-card">
-      <div class="university-mark">MSU</div>
-      <h2>MASENO UNIVERSITY</h2>
-      <p>STUDENT PORTAL</p>
-
-      <div id="message" role="alert"></div>
-
-      <form id="loginForm">
-        <input id="loginEmail" type="email"
-          placeholder="Email Address" required>
-
-        <input id="loginPassword" type="password"
-          placeholder="Password" required>
-
-        <button type="submit">LOGIN</button>
-      </form>
-
-      <form id="registerForm" class="hidden">
-        <input id="name" type="text"
-          placeholder="Full Name" required>
-
-        <input id="regEmail" type="email"
-          placeholder="Email Address" required>
-
-        <input id="regPassword" type="password"
-          placeholder="Create Password (8 characters minimum)"
-          minlength="8" required>
-
-        <button type="submit">REGISTER</button>
-      </form>
-
-      <p id="switchText">
-        New student?
-        <a href="#" id="switchLink">Create Account</a>
-      </p>
-    </div>
-  </main>
-
-
-  <!-- PORTAL APPLICATION -->
-  <div id="portal" class="portal hidden">
+  <div class="layout">
 
     <!-- SIDEBAR -->
-    <aside id="sidebar" class="sidebar">
+    <aside id="sidebar">
 
-      <div class="student-profile">
-        <div class="university-mark small-mark">MSU</div>
-
-        <h3 id="sidebarName">Student Name</h3>
-
-        <p class="online">
-          <span class="online-dot"></span> Online
-        </p>
+      <div class="student-sidebar">
+        <div class="university-logo">🎓</div>
+        <div>
+          <strong id="sidebarName">STUDENT NAME</strong>
+          <small>🟢 Online</small>
+        </div>
       </div>
 
-      <p class="nav-heading">MAIN NAVIGATION</p>
+      <p class="side-heading">MAIN NAVIGATION</p>
 
-      <nav>
+      <button class="nav-item" data-page="dashboard">▦ Dashboard</button>
 
-        <button class="nav-item active" data-page="dashboard">
-          <span>▦</span> Dashboard
-        </button>
-
-        <button class="nav-item expandable" data-menu="financialMenu">
-          <span>📊</span> Financials
-          <span class="arrow">⌄</span>
-        </button>
-
-        <div id="financialMenu" class="submenu">
-          <button data-page="fees">My Fees Statement</button>
-          <button data-page="payments">Fee Payment History</button>
-          <button data-page="balance">Fee Balance</button>
-        </div>
-
-        <button class="nav-item expandable" data-menu="academicMenu">
-          <span>🎓</span> Academics
-          <span class="arrow">⌄</span>
-        </button>
-
-        <div id="academicMenu" class="submenu">
-          <button data-page="registerUnits">Register Units</button>
-          <button data-page="results">Provisional Result Slip</button>
-          <button data-page="transcript">Provisional Transcript</button>
-          <button data-page="graduation">Graduation Tracker</button>
-        </div>
-
-        <button class="nav-item" data-page="requests">
-          <span>👤</span> Student Requests
-        </button>
-
-        <button class="nav-item" data-page="exams">
-          <span>⚠</span> Special Exams
-        </button>
-
-        <button class="nav-item" data-page="downloads">
-          <span>⬇</span> Downloads
-        </button>
-
-        <button class="nav-item" data-page="clearance">
-          <span>💡</span> Students Clearance
-        </button>
-
-        <button class="nav-item" data-page="transfer">
-          <span>⇄</span> Inter-School Transfer
-        </button>
-
-      </nav>
-
-      <button id="logoutButton" class="logout-button">
-        ⇥ LOGOUT
+      <button class="nav-item menu-button" data-menu="financialMenu">
+        💰 Financials <span>⌄</span>
       </button>
+      <div class="submenu" id="financialMenu">
+        <button data-page="payments">○ Fee Payment</button>
+        <button data-page="fees">○ Fees Statement - PDF</button>
+      </div>
 
+      <button class="nav-item menu-button" data-menu="academicMenu">
+        🎓 Academics <span>⌄</span>
+      </button>
+      <div class="submenu" id="academicMenu">
+        <button data-page="registerUnits">○ Register Units</button>
+        <button data-page="results">○ Provisional Result Slip</button>
+        <button data-page="transcript">○ Provisional Transcript</button>
+        <button data-page="graduation">○ Graduation Tracker</button>
+      </div>
+
+      <button class="nav-item menu-button" data-menu="requestMenu">
+        👤 Student Requests <span>⌄</span>
+      </button>
+      <div class="submenu" id="requestMenu">
+        <button data-page="deferment">○ Deferment</button>
+        <button data-page="withdrawal">○ Withdrawal</button>
+      </div>
+
+      <button class="nav-item menu-button" data-menu="examMenu">
+        ⚠ Special Exams <span>⌄</span>
+      </button>
+      <div class="submenu" id="examMenu">
+        <button data-page="resit">○ Resit Exam Registration</button>
+        <button data-page="specialExam">○ Special Exam Registration</button>
+      </div>
+
+      <button class="nav-item menu-button" data-menu="downloadMenu">
+        ⬇ Downloads <span>⌄</span>
+      </button>
+      <div class="submenu" id="downloadMenu">
+        <button data-page="downloads">○ Student Documents</button>
+      </div>
+
+      <button class="nav-item menu-button" data-menu="clearanceMenu">
+        ♧ Students Clearance <span>⌄</span>
+      </button>
+      <div class="submenu" id="clearanceMenu">
+        <button data-page="clearance">○ Graduation Clearance</button>
+      </div>
+
+      <button class="nav-item" data-page="transfer">⇄ Inter-School Transfer</button>
+
+      <button class="nav-item menu-button" data-menu="settingsMenu">
+        ⚙ Settings <span>⌄</span>
+      </button>
+      <div class="submenu" id="settingsMenu">
+        <button data-page="profile">○ Update Profile</button>
+        <button data-page="password">○ Change Password</button>
+      </div>
+
+      <p class="side-heading">PERIODIC ACTIVITIES</p>
+      <button class="nav-item" data-page="evaluation">📝 Lecturers Evaluation</button>
+      <button class="nav-item" data-page="election">📢 MSU Election</button>
+      <button class="nav-item" data-page="notice">🔊 Notice Board</button>
+      <button class="nav-item" data-page="facebook">f MSU Official Facebook Page</button>
+
+      <button id="logoutButton" class="logout-button">↪ Logout</button>
     </aside>
-
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
-      <div class="mobile-welcome">
-        <span id="welcomeName">Welcome</span>
-        <span>Student Portal</span>
-      </div>
+      <h2 id="pageTitle">Dashboard</h2>
 
       <div class="breadcrumb">
-        <span>▦</span>
-        Dashboard
-        <span id="breadcrumbPage"></span>
+        ▦ Dashboard <span id="breadcrumbPage"> &gt; Dashboard</span>
       </div>
 
-      <section class="content-card">
+      <div id="pageContent">
 
-        <div class="content-heading">
-          <h2 id="pageTitle">Dashboard</h2>
-          <p id="pageDescription">
-            Welcome to Maseno University Student Portal.
-          </p>
+        <!-- DASHBOARD FINANCIAL CARDS -->
+        <div class="summary-cards">
+          <div class="summary-card billed">
+            <div class="summary-icon">◇</div>
+            <div>
+              <small>TOTAL BILLED:</small>
+              <h3 id="totalBilled">Ksh. 0</h3>
+              <a href="#" data-page="fees">View Details ➜</a>
+            </div>
+          </div>
+
+          <div class="summary-card paid">
+            <div class="summary-icon">♡</div>
+            <div>
+              <small>TOTAL PAID:</small>
+              <h3 id="totalPaid">Ksh. 0</h3>
+              <a href="#" data-page="payments">View Details ➜</a>
+            </div>
+          </div>
+
+          <div class="summary-card balance">
+            <div class="summary-icon">▱</div>
+            <div>
+              <small>BALANCE:</small>
+              <h3 id="feeBalance">Ksh. 0</h3>
+              <a href="#" data-page="fees">View Details ➜</a>
+            </div>
+          </div>
         </div>
 
-        <div id="pageContent"></div>
+        <!-- PROFILE -->
+        <section class="content-panel profile-panel">
+          <h3>User Profile</h3>
 
-      </section>
+          <div class="profile-center">
+            <img id="studentPhoto"
+              src="https://placehold.co/160x160/ffc94d/333?text=STUDENT"
+              alt="Student profile photo">
+            <h3 id="profileName">STUDENT NAME</h3>
+          </div>
 
-      <footer class="portal-footer">
-        © 2026 Student Portal | Student Information System
-      </footer>
+          <p><strong>▣ Programme</strong></p>
+          <p id="programme">Programme not provided</p>
+          <hr>
+          <div class="stage">
+            <span>My Stage</span>
+            <strong id="studentStage">Y2S1</strong>
+          </div>
+        </section>
 
+        <!-- PERSONAL INFORMATION -->
+        <section class="content-panel personal-panel">
+          <div class="panel-heading">
+            <h3>Personal Information</h3>
+            <button data-page="profile">✎ Update Profile</button>
+          </div>
+
+          <table class="info-table">
+            <tr><td>Admission No:</td><td id="admissionNo">Not provided</td></tr>
+            <tr><td>ID / Passport:</td><td id="idNumber">Not provided</td></tr>
+            <tr><td>Full Name:</td><td id="fullName">Not provided</td></tr>
+            <tr><td>Gender:</td><td id="gender">Not provided</td></tr>
+            <tr><td>Date of Birth:</td><td id="dob">Not provided</td></tr>
+            <tr><td>Phone Number:</td><td id="phone">Not provided</td></tr>
+            <tr><td>Email Address:</td><td id="studentEmail">Not provided</td></tr>
+            <tr><td>Postal Address:</td><td id="postalAddress">Not provided</td></tr>
+            <tr><td>University Email:</td><td id="universityEmail">Not provided</td></tr>
+          </table>
+        </section>
+
+      </div>
     </main>
-
   </div>
+</section>
 
-  <script src="app.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
